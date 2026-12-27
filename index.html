@@ -331,8 +331,9 @@
      la ricerca, con tutte le sezioni; la linguetta lo nasconde verso sinistra. Deve restare
      uguale a SIDE nello script */
   @media (orientation: landscape) and (max-height: 500px) {
-    #head { top: 8px; left: 8px; width: 300px; }
-    #panel { top: 64px; bottom: 8px; left: 8px; right: auto; width: 300px; max-height: none; overflow-y: auto;
+    /* --headB: fondo reale della ricerca, misurato dallo script; il notch sta a sinistra o a destra */
+    #head { top: 8px; left: calc(8px + env(safe-area-inset-left)); width: 300px; z-index: 1002; }
+    #panel { top: calc(var(--headB, 56px) + 8px); bottom: 8px; left: calc(8px + env(safe-area-inset-left)); right: auto; width: 300px; max-height: none; overflow-y: auto;
              display: block; padding: 10px 12px 12px; clip-path: none; }
     #panel[data-s=closed] { transform: translateX(calc(-100% - 24px)); }
     #panel .sec, #panel .more, #panel[data-s=peek] .more { display: block; margin: 0 0 4px; }
@@ -340,9 +341,12 @@
     #panel .sec:first-of-type .lbl { display: block; margin-top: 0; }
     #grip { display: none; }
     .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
-    #hide { left: 309px; right: auto; top: 64px; bottom: auto; width: 32px; height: 44px; clip-path: none;
+    #hide { left: calc(309px + env(safe-area-inset-left)); right: auto; top: calc(var(--headB, 56px) + 8px); bottom: auto; width: 32px; height: 44px; clip-path: none;
             border: 1px solid var(--redE); border-left: 0; }
     #hide svg { transform: rotate(90deg); }
+    /* la ricerca fa parte della colonna: col menù chiuso sparisce anche lei */
+    #head { transition: transform .25s ease; }
+    html[data-s=closed] #head { transform: translateX(calc(-100% - 24px)); }
   }
 </style>
 </head>
@@ -607,6 +611,7 @@ const sheet = () => {
   const s = $('panel').dataset.s, h =
     s === 'closed' ? $('pill').offsetHeight + 40 : SIDE.matches ? 0 : $('panel').offsetHeight;
   document.documentElement.style.setProperty('--sheet', h + 'px');
+  document.documentElement.style.setProperty('--headB', Math.ceil($('head').getBoundingClientRect().bottom) + 'px');
   // quando il pannello cresce o cala, la mappa scorre per non coprire quello che si guardava
   if (sheet.ready && h !== sheet.h) map.panBy([0, (h - (sheet.h || 0)) / 2], { animate: true });
   sheet.h = h;
