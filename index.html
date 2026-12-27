@@ -268,7 +268,12 @@
   .leaflet-bar a, .leaflet-bar a:hover { color: var(--cyan) !important; border-bottom-color: var(--redE) !important; }
   #hide { border: 1px solid var(--redE); border-bottom: 0; color: var(--cyan); }
   .leaflet-bar a.leaflet-disabled { background: var(--bg) !important; opacity: .4; }  /* es. "−" allo zoom minimo */
-  .leaflet-top.leaflet-right { top: calc(64px + env(safe-area-inset-top)); }
+  /* telefono: +/- subito sopra "dove sono", larghi uguale (sul computer stanno già lì vicino) */
+  @media (max-width: 700px) {
+    .leaflet-top.leaflet-right { top: auto; right: 12px; bottom: calc(var(--sheet) + 86px); }
+    .leaflet-top.leaflet-right .leaflet-control { margin: 0; }
+    .leaflet-touch .leaflet-bar a { width: 42px; height: 42px; line-height: 42px; }
+  }
   .keys { color: var(--cyan); }
   /* interruttori (tutti/bancomat, feriale/domenica...): quadrati, bordo rosso, cursore azzurro, giallo se a destra */
   .switch .track { background: transparent !important; border: 1px solid var(--redE); border-radius: 0; box-sizing: border-box; }
