@@ -208,9 +208,10 @@
   .chip, .seg button { color: var(--cyan); }  /* scritte dello stesso azzurro dei bordi */
   .mode a { color: var(--ink); }
   .btns button.ghost { background: var(--bg2); color: var(--ink) !important; }
-  /* monospazio dappertutto, per un tono un po' retro */
-  #introGrid b { font-size: 18px; }  /* il monospazio è più largo */
-  body, .leaflet-container, #loading { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+  /* testi in un sans tecnico ma morbido (Bahnschrift su Windows, DIN o Avenir su Apple, quello
+     di sistema altrove); il monospazio resta solo nelle etichette piccole */
+  body, .leaflet-container, #loading { font-family: Bahnschrift, "DIN Alternate", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .lbl, .ticks, .ov .foot { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
   /* sfondo blu notte, alla maniera delle mappe dei giochi cyberpunk: tile invertite, in grigio, poi tinte di blu */
   .tiles-dark { filter: invert(1) grayscale(1) brightness(.75) contrast(1.1) sepia(1) hue-rotate(175deg) saturate(2.2) brightness(.7); }
   .lbl { letter-spacing: .14em; }
@@ -235,39 +236,52 @@
 
   /* menù da HUD cyberpunk: spigoli vivi e angoli tagliati, bordi sottili ciano, etichette
      rosso neon, giallo acido per ciò che è scelto, titolo con un'ombra "glitch" */
-  :root { --cyan: #00f0ff; --red: #ff003c; --redE: rgba(255,0,60,.75); --edge: rgba(0,240,255,.35);
-          --cut: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+  /* bordi in colori pieni (i semitrasparenti si sfumano col fondo); il taglio degli angoli
+     sta 1px fuori dal riquadro, così non rosicchia i bordi dritti e non li fa sembrare sfocati */
+  :root { --cyan: #00f0ff; --red: #ff003c; --redE: rgba(255,80,90,.38); --redBg: rgba(255,40,60,.07); --redBar: #ff3b4e; --redSel: rgba(255,50,65,.32); --edge: #0e5f6e; --card: #0a0e18;
+          --cut: polygon(-1px -1px, calc(100% - 9px) -1px, calc(100% + 1px) 9px, calc(100% + 1px) calc(100% + 1px),
+                         9px calc(100% + 1px), -1px calc(100% - 9px)); }
+  .card, .ov { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .chip, .seg, #q, .dir, .btns button, #pill, #locate, #introGrid button, .segn textarea { border-radius: 0; clip-path: var(--cut); }
   .chip, .seg { border: 1px solid var(--redE); }  /* come i menù dei giochi cyberpunk: bordo rosso, scritta azzurra */
+  .chip, .seg, #introGrid button, #q { background-color: var(--bg); background-image: linear-gradient(var(--redBg), var(--redBg)); }  /* velatura rossa */
   .chip[aria-pressed=true] { border-color: var(--acc); }
   .seg button[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--acc); }
-  #q { border: 1px solid var(--redE); border-left: 3px solid var(--cyan); color: var(--cyan); }
+  #q { border: 1px solid var(--redE); border-left: 3px solid var(--red); color: var(--cyan); }
   #q::placeholder { color: var(--cyan); opacity: .6; }
   #search .ico { stroke: var(--cyan); }
-  #res { border-radius: 0; border: 1px solid var(--edge); }
-  #panel { border-radius: 0; border-top: 1px solid var(--cyan);
-           clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); }
-  #grip::before { border-radius: 0; height: 3px; background: var(--cyan); opacity: .6; }
+  #res { border-radius: 0; border: 1px solid var(--redE); }
+  #panel { border-radius: 0; border-top: 1px solid var(--red);
+           clip-path: polygon(-1px -1px, calc(100% - 22px) -1px, calc(100% + 1px) 22px, calc(100% + 1px) calc(100% + 1px), -1px calc(100% + 1px)); }
+  #grip::before { border-radius: 0; height: 3px; background: var(--red); opacity: .8; }
   #hide { border-radius: 0; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 100%, 0 100%); }
   .lbl { color: var(--cyan); }
   .lbl::before { content: '// '; color: var(--cyan); }
   .ticks { color: var(--cyan); opacity: .8; }
   .strip { border-radius: 0; }
-  #pill { border: 1px solid var(--cyan); color: var(--cyan); }  /* stesso colore dentro e fuori */
-  #locate { border: 1px solid var(--edge); }
-  .leaflet-popup-content-wrapper { border-radius: 0; border: 1px solid var(--redE); border-left: 3px solid var(--cyan); }
+  #pill { border: 1px solid var(--redE); color: var(--cyan); }
+  #locate { border: 1px solid var(--redE); color: var(--cyan) !important; }
+  .leaflet-popup-content-wrapper { border-radius: 0; border: 1px solid var(--redE); border-left: 3px solid var(--red); }
   .leaflet-popup-content b:first-child { color: var(--acc); text-transform: uppercase; letter-spacing: .04em; }
   .leaflet-bar, .leaflet-bar a { border-radius: 0 !important; }
-  .leaflet-bar { border: 1px solid var(--edge) !important; }
-  .ov .box { border-radius: 0; border: 1px solid var(--edge); border-top: 1px solid var(--cyan);
-             clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+  .leaflet-bar { border: 1px solid var(--redE) !important; clip-path: var(--cut); }
+  .leaflet-bar a, .leaflet-bar a:hover { color: var(--cyan) !important; border-bottom-color: var(--redE) !important; }
+  #hide { border: 1px solid var(--redE); border-bottom: 0; color: var(--cyan); }
+  .leaflet-bar a.leaflet-disabled { background: var(--bg) !important; opacity: .4; }  /* es. "−" allo zoom minimo */
+  .leaflet-top.leaflet-right { top: calc(64px + env(safe-area-inset-top)); }
+  .keys { color: var(--cyan); }
+  /* interruttori (tutti/bancomat, feriale/domenica...): quadrati, bordo rosso, cursore azzurro, giallo se a destra */
+  .switch .track { background: transparent !important; border: 1px solid var(--redE); border-radius: 0; box-sizing: border-box; }
+  .switch .track::after { top: 2px; left: 2px; border-radius: 0; background: var(--cyan); box-shadow: none; }
+  .switch input:checked + .track::after { background: var(--acc); }
+  #swL, #swR { color: var(--cyan); }
+  .ov .box { border-radius: 0; border: 1px solid var(--redE); border-top: 1px solid var(--red);
+             clip-path: polygon(-1px -1px, calc(100% - 26px) -1px, calc(100% + 1px) 26px, calc(100% + 1px) calc(100% + 1px), 26px calc(100% + 1px), -1px calc(100% - 26px)); }
   .ov h2 { color: var(--acc); text-shadow: 2px 0 var(--red), -2px 0 var(--cyan); }
   .ov .foot { color: var(--cyan); opacity: .7; }
   .goto { color: var(--cyan); }
-  /* riquadri iniziali: fondo scuro, bordo rosso, scritta azzurra; il colore del tema
-     resta in una barretta a sinistra; al passaggio o al tocco diventano gialli */
-  #introGrid button { background: var(--bg); border: 1px solid var(--redE); color: var(--cyan);
-                      box-shadow: inset 5px 0 0 var(--c); }
+  /* riquadri iniziali: fondo scuro, bordo rosso, scritta azzurra; al passaggio diventano gialli */
+  #introGrid button { border: 1px solid var(--redE); color: var(--cyan); }
   #introGrid button:hover, #introGrid button:focus-visible { border-color: var(--acc); color: var(--acc); }
   #introGrid small { color: var(--ink); opacity: .7; }
   /* segnalazione libera, dal pannello */
@@ -281,6 +295,33 @@
   #repForm small { color: var(--mute); }
   #repForm .hp { display: none; }
   #search .ico, #qx { z-index: 1; }  /* sopra la barra, che col taglio degli angoli fa da strato a sé */
+  /* computer largo: il pannello diventa una barra orizzontale in fondo, con le sezioni
+     affiancate e sempre tutte visibili (niente stato ridotto); a destra restano zoom e crediti */
+  @media (min-width: 1100px) {
+    #panel { left: 12px; right: 64px; display: flex; align-items: flex-start; gap: 28px;
+             padding: 12px 18px 14px; max-height: none; overflow: visible; }
+    #grip { display: none; }
+    #panel .lbl, #panel .sec:first-of-type .lbl { display: block; margin: 0 0 6px; }
+    #panel .sec, #panel[data-s=peek] .more { display: block; margin: 0; }
+    #panel .sec.row { display: flex; gap: 6px 16px; }
+    #panel .sec:nth-of-type(1) { flex: 1 1 360px; }
+    #panel .sec:nth-of-type(3) { flex: 0 1 340px; }
+    #panel .more { flex: 0 0 210px; }
+    #hide { right: 76px; }
+  }
+  /* come i menù del gioco: bordo rosso tenue, barretta rossa piena a sinistra, scritte in
+     maiuscolo; la voce scelta è riempita di rosso trasparente (il giallo resta nel titolo) */
+  .chip, .seg, #introGrid button, .dir, .btns button:not(.ghost) { border: 1px solid var(--redE); border-left: 3px solid var(--redBar); }
+  .chip, .seg button, .dir, .btns button, #introGrid b { text-transform: uppercase; letter-spacing: .05em; }
+  .chip, .seg button { font-size: 13px; }
+  #introGrid b { font-size: 18px; }  /* in maiuscolo "Distributori" non ci stava */
+  .dir, .btns button:not(.ghost) { background: var(--bg) !important; color: var(--cyan) !important; }
+  .chip[aria-pressed=true], .seg button[aria-pressed=true], .dir:hover, .btns button:not(.ghost):hover {
+    background: var(--redSel) !important; border-color: rgba(255,90,100,.85); color: #fff !important; box-shadow: none; }
+  .chip[aria-pressed=true] { border-left-color: var(--redBar); }
+  #introGrid button:hover, #introGrid button:focus-visible { background-color: var(--redSel); border-color: rgba(255,90,100,.85);
+                                                           border-left-color: var(--redBar); color: #fff; }
+  .switch input:checked + .track::after { background: var(--redBar); }
 </style>
 </head>
 <body>
@@ -369,7 +410,8 @@ const fitLimit = () => {
 map.on('zoomend', fitLimit);
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution(DATA.osmAttribution);
-if (!PHONE.matches) L.control.zoom({ position: 'bottomright' }).addTo(map);
+// +/-: sul computer in basso a destra, sul telefono in alto a destra sotto la barra di ricerca
+L.control.zoom({ position: PHONE.matches ? 'topright' : 'bottomright' }).addTo(map);
 const NONE = 'Nessuno sfondo';
 const baseLayers = {};
 for (const t of DATA.tiles) {
@@ -460,8 +502,12 @@ map.on('zoomend', () => {
 });
 
 // anello: contorno scuro + azzurro acceso, visibile su qualsiasi sfondo
-const RING_OUT = { radius: 13, color: '#0b2a4a', weight: 7, fill: false };
-const RING = { radius: 13, color: '#29b6f6', weight: 4, fill: false };
+const RING_OUT = { radius: 13, color: '#0d1220', weight: 7, fill: false };
+const RING = { radius: 13, color: '#fcee0a', weight: 3, fill: false };
+// pallino dei posti: scuro con bordo bianco; chiuso: grigio
+const DOT = { open: '#222', closed: '#aaa', stroke: '#fff' };
+const dotSvg = (closed, size = 16) => `<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 2.5}" ` +
+  `fill="${closed ? DOT.closed : DOT.open}" stroke="${DOT.stroke}" stroke-width="2"/></svg>`;
 // posti per tema e scenario: quelli chiusi nello scenario (es. d'inverno) sono grigi
 map.createPane('posti').style.zIndex = 650;
 const svg = L.svg({ pane: 'posti' });
@@ -479,8 +525,8 @@ function markers(tk, sk) {
       L.circleMarker([p.lat, p.lon], { ...RING_OUT, pane: 'posti', renderer: svg, interactive: false }).addTo(g);
       L.circleMarker([p.lat, p.lon], { ...RING, pane: 'posti', renderer: svg, interactive: false }).addTo(g);
     }
-    const mk = L.circleMarker([p.lat, p.lon], { pane: 'posti', renderer: svg, radius: HOVER ? 7 : 9, color: '#fff',
-                                                weight: 2, fillColor: closed ? '#aaa' : '#222', fillOpacity: 1 })
+    const mk = L.circleMarker([p.lat, p.lon], { pane: 'posti', renderer: svg, radius: HOVER ? 7 : 9, color: DOT.stroke,
+                                                weight: 2, fillColor: closed ? DOT.closed : DOT.open, fillOpacity: 1 })
       .bindPopup(`<b>${esc(p.nome)}</b>` + (p.anello ? `<br>${esc(th.badgeLabel)}` : '') +
                  (closed ? `<br><b>${esc(why)}</b>` : '') +
                  (p.nota ? `<br><i>${esc(p.nota)}</i>` : '') +
@@ -605,12 +651,12 @@ function show() {
     '</div><div class="ticks">' + b.map((v, i) => `<span>${i === b.length - 1 ? v + '+' : v}</span>`).join('') + '</div>' +
     '<div class="keys">' +
     (th.places.some(p => p.anello)
-      ? `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#222" stroke="#fff" stroke-width="2"/></svg>${esc(th.plainLabel)}</span>` +
-        `<span><svg width="26" height="26"><circle cx="13" cy="13" r="10" fill="none" stroke="#0b2a4a" stroke-width="6"/>` +
-        `<circle cx="13" cy="13" r="10" fill="none" stroke="#29b6f6" stroke-width="3"/>` +
-        `<circle cx="13" cy="13" r="5" fill="#222" stroke="#fff" stroke-width="2"/></svg>${esc(th.badgeLabel)}</span>`
-      : `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#222" stroke="#fff" stroke-width="2"/></svg>${esc(th.plainLabel)}</span>`) +
-    (sw ? `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#aaa" stroke="#fff" stroke-width="2"/></svg>chiuso</span>` : '') +
+      ? `<span>${dotSvg(false)}${esc(th.plainLabel)}</span>` +
+        `<span><svg width="26" height="26"><circle cx="13" cy="13" r="10" fill="none" stroke="${RING_OUT.color}" stroke-width="6"/>` +
+        `<circle cx="13" cy="13" r="10" fill="none" stroke="${RING.color}" stroke-width="2.5"/>` +
+        `<circle cx="13" cy="13" r="5" fill="${DOT.open}" stroke="${DOT.stroke}" stroke-width="2"/></svg>${esc(th.badgeLabel)}</span>`
+      : `<span>${dotSvg(false)}${esc(th.plainLabel)}</span>`) +
+    (sw ? `<span>${dotSvg(true)}chiuso</span>` : '') +
     (withGray ? `<span><i style="background:#b9b7b0"></i>non percorribile</span>` : '') + '</div>';
   $('pillTxt').textContent = th.label + ' · ' + m.label;
   $('pillStrip').innerHTML = b.map((_, i) => `<i style="background:${DATA.colors[i]}"></i>`).join('');
